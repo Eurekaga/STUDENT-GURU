@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acharya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #FF6B00; --saffron-light: #FF8C3A; --saffron-pale: #FFF3E8;
+  --navy: #0D1B3E; --navy-mid: #1A2F5E; --navy-soft: #E8EDF7;
+  --gold: #F5C842; --gold-pale: #FFFBEA; --teal: #0BA89C; --teal-pale: #E6F7F6;
+  --rose: #E84E6A; --bg: #F7F5F0; --white: #FFFFFF; --text: #0D1B3E;
+  --muted: #6B7594; --border: #E2E0D8;
+  --card-shadow: 0 2px 12px rgba(13,27,62,.07);
+  --card-shadow-hover: 0 16px 48px rgba(13,27,62,.14);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--saffron);border-radius:3px;}
+
+.ad-strip{background:var(--navy);padding:9px 24px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.78rem;color:#AAB4CC;}
+.ad-strip strong{color:var(--gold);}
+.ad-cta{background:var(--saffron);color:#fff;padding:3px 12px;border-radius:20px;font-weight:700;font-size:.72rem;cursor:pointer;white-space:nowrap;}
+.ad-pill{background:rgba(245,200,66,.15);color:var(--gold);border:1px solid rgba(245,200,66,.3);font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:.8px;}
+
+nav{background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;position:sticky;top:0;z-index:200;box-shadow:0 1px 20px rgba(13,27,62,.06);}
+.nav-brand{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.nav-logo-mark{width:42px;height:42px;background:linear-gradient(135deg,var(--saffron),var(--gold));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#fff;font-family:'Playfair Display',serif;box-shadow:0 4px 12px rgba(255,107,0,.3);position:relative;overflow:hidden;}
+.nav-logo-mark::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.25) 0%,transparent 60%);}
+.nav-brand-text{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--navy);}
+.nav-brand-text span{color:var(--saffron);}
+.nav-center{display:flex;gap:4px;}
+.nav-link{padding:8px 16px;border-radius:8px;font-size:.85rem;font-weight:600;color:var(--muted);cursor:pointer;border:none;background:none;transition:all .18s;font-family:'Plus Jakarta Sans',sans-serif;}
+.nav-link:hover,.nav-link.active{color:var(--navy);background:var(--navy-soft);}
+.nav-right{display:flex;gap:10px;align-items:center;}
+.btn-admin{padding:9px 22px;border-radius:10px;font-size:.83rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .18s;border:2px solid var(--navy);color:var(--navy);background:transparent;}
+.btn-admin:hover{background:var(--navy);color:#fff;}
+.btn-admin.logged{border-color:var(--saffron);color:var(--saffron);}
+.btn-admin.logged:hover{background:var(--saffron);color:#fff;}
+
+.page{display:none;}
+.page.active{display:block;animation:pageIn .35s cubic-bezier(.22,.68,0,1.2);}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+.hero{background:var(--navy);position:relative;overflow:hidden;padding:72px 40px 80px;}
+.hero-bg-pattern{position:absolute;inset:0;opacity:.04;background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:28px 28px;}
+.hero-glow-1{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,.25) 0%,transparent 70%);top:-150px;right:-100px;pointer-events:none;}
+.hero-glow-2{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,200,66,.15) 0%,transparent 70%);bottom:-80px;left:10%;pointer-events:none;}
+.hero-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1;}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,0,.15);border:1px solid rgba(255,107,0,.3);color:var(--saffron-light);padding:6px 16px;border-radius:50px;font-size:.75rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:24px;}
+.hero-kicker-dot{width:6px;height:6px;background:var(--saffron);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px;letter-spacing:-.5px;}
+.hero h1 .accent{color:var(--gold);font-style:italic;}
+.hero h1 .accent-s{color:var(--saffron-light);}
+.hero-sub{color:#8A99C0;font-size:1.05rem;line-height:1.75;max-width:560px;margin-bottom:40px;}
+.hero-stats{display:flex;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;max-width:500px;}
+.hero-stat{flex:1;padding:20px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.08);}
+.hero-stat:last-child{border-right:none;}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--gold);}
+.hero-stat-label{font-size:.72rem;color:#6B7FA8;margin-top:3px;}
+
+.search-section{max-width:680px;margin:-28px auto 0;padding:0 24px;position:relative;z-index:10;}
+.search-box{background:var(--white);border-radius:16px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 40px rgba(13,27,62,.18),0 0 0 1px rgba(13,27,62,.06);}
+.search-box input{flex:1;border:none;outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;color:var(--text);background:transparent;}
+.search-box input::placeholder{color:#B0B8CC;}
+.search-btn{background:linear-gradient(135deg,var(--saffron),var(--saffron-light));color:#fff;border:none;border-radius:10px;padding:12px 28px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(255,107,0,.35);white-space:nowrap;}
+.search-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,107,0,.45);}
+
+.main-wrap{max-width:1100px;margin:48px auto 64px;padding:0 32px;display:grid;grid-template-columns:1fr 288px;gap:36px;}
+@media(max-width:860px){.main-wrap{grid-template-columns:1fr;}}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
+.section-title{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:10px;}
+.section-title::before{content:'';display:block;width:4px;height:22px;background:linear-gradient(to bottom,var(--saffron),var(--gold));border-radius:2px;}
+.result-count{font-size:.8rem;color:var(--muted);background:var(--navy-soft);padding:4px 12px;border-radius:50px;}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.filter-chip{padding:7px 18px;border-radius:50px;font-size:.8rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--muted);transition:all .18s;font-family:'Plus Jakarta Sans',sans-serif;}
+.filter-chip:hover{border-color:var(--saffron);color:var(--saffron);}
+.filter-chip.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+.materials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+.mat-card{background:var(--white);border-radius:18px;border:1.5px solid var(--border);overflow:hidden;cursor:pointer;transition:all .25s cubic-bezier(.22,.68,0,1.2);box-shadow:var(--card-shadow);}
+.mat-card:hover{transform:translateY(-5px);box-shadow:var(--card-shadow-hover);border-color:transparent;}
+.mat-card-top{height:96px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.mat-card-top::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.08));}
+.mat-emoji{font-size:2.4rem;position:relative;z-index:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.15));}
+.mat-type-badge{position:absolute;top:10px;left:10px;z-index:2;font-size:.62rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:6px;}
+.badge-notes{background:rgba(11,168,156,.15);color:#0BA89C;}
+.badge-paper{background:rgba(255,107,0,.15);color:var(--saffron);}
+.badge-guide{background:rgba(232,78,106,.15);color:var(--rose);}
+.mat-card-body{padding:16px 18px 18px;}
+.mat-subject{font-size:.68rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.mat-title{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:700;line-height:1.35;margin-bottom:10px;color:var(--navy);}
+.mat-meta{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+.mat-info{font-size:.74rem;color:var(--muted);}
+.mat-view-btn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:.76rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .18s;}
+.mat-view-btn:hover{background:var(--saffron);}
+
+.spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--saffron);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 16px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-state,.empty-state{grid-column:1/-1;text-align:center;padding:60px 24px;color:var(--muted);}
+.empty-state .empty-icon{font-size:3rem;margin-bottom:12px;}
+
+.sidebar{display:flex;flex-direction:column;gap:20px;}
+.ad-card{border-radius:16px;overflow:hidden;border:1.5px dashed var(--border);background:var(--white);}
+.ad-card-label{background:var(--bg);padding:6px 14px;font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.ad-inner{height:130px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:16px;font-weight:600;font-size:.85rem;text-align:center;}
+.sidebar-subjects{background:var(--white);border-radius:16px;border:1.5px solid var(--border);overflow:hidden;}
+.sidebar-head{padding:14px 18px;background:var(--navy);}
+.sidebar-head h4{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:800;color:#fff;}
+.sidebar-head p{font-size:.72rem;color:#6B7FA8;margin-top:2px;}
+.subject-list{padding:8px 0;}
+.subject-item{padding:10px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .15s;font-size:.84rem;}
+.subject-item:hover{background:var(--saffron-pale);}
+.subject-name{display:flex;align-items:center;gap:8px;font-weight:500;}
+.subject-count{background:var(--navy-soft);color:var(--navy);font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:50px;}
+
+.overlay{display:none;position:fixed;inset:0;background:rgba(5,10,25,.82);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.overlay.open{display:flex;}
+.viewer-modal{background:var(--navy);border-radius:22px;width:92vw;max-width:880px;height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.08);}
+.viewer-topbar{padding:14px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0;}
+.viewer-icon{font-size:1.3rem;}
+.viewer-info{flex:1;min-width:0;}
+.viewer-title{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.viewer-sub{font-size:.72rem;color:#5D6F96;margin-top:1px;}
+.viewer-close{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);border:none;color:#8899BB;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;flex-shrink:0;}
+.viewer-close:hover{background:var(--rose);color:#fff;}
+.viewer-ad-bar{background:linear-gradient(90deg,rgba(255,107,0,.2),rgba(245,200,66,.1));border-bottom:1px solid rgba(255,107,0,.2);padding:8px 20px;font-size:.78rem;color:#C8A87A;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.viewer-ad-bar strong{color:var(--gold);}
+.viewer-ad-pill{background:var(--saffron);color:#fff;font-size:.68rem;font-weight:800;padding:2px 10px;border-radius:4px;letter-spacing:.5px;}
+.viewer-body{flex:1;overflow-y:auto;background:#1E2A4A;position:relative;}
+.viewer-body::-webkit-scrollbar{width:4px;}
+.viewer-body::-webkit-scrollbar-thumb{background:rgba(255,107,0,.4);}
+.pdf-block-layer{position:absolute;inset:0;z-index:10;background:transparent;}
+.viewer-footer{padding:12px 20px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.no-dl-badge{display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--rose);font-weight:600;}
+.page-nav{display:flex;align-items:center;gap:10px;}
+.page-nav-btn{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.08);border:none;color:#8899BB;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.page-nav-btn:hover:not(:disabled){background:rgba(255,255,255,.18);color:#fff;}
+.page-nav-btn:disabled{opacity:.3;cursor:not-allowed;}
+
+.login-page{min-height:calc(100vh - 105px);display:flex;align-items:center;justify-content:center;padding:40px 24px;}
+.login-wrap{display:grid;grid-template-columns:1fr 1fr;max-width:820px;width:100%;background:var(--white);border-radius:28px;overflow:hidden;box-shadow:0 24px 80px rgba(13,27,62,.14);border:1.5px solid var(--border);}
+@media(max-width:640px){.login-wrap{grid-template-columns:1fr;}}
+.login-left{background:var(--navy);padding:48px 40px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+.login-left::before{content:'अ';position:absolute;bottom:-20px;right:-20px;font-family:'Playfair Display',serif;font-size:14rem;font-weight:900;color:rgba(255,255,255,.04);line-height:1;pointer-events:none;}
+.login-left-logo{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:#fff;}
+.login-left-logo span{color:var(--gold);font-style:italic;}
+.login-left p{color:#6B7FA8;font-size:.9rem;line-height:1.7;margin-top:16px;}
+.login-left-features{margin-top:32px;display:flex;flex-direction:column;gap:12px;}
+.login-feat{display:flex;align-items:center;gap:10px;font-size:.83rem;color:#8899BB;}
+.login-feat-dot{width:8px;height:8px;border-radius:50%;background:var(--saffron);flex-shrink:0;}
+.login-right{padding:48px 40px;display:flex;flex-direction:column;justify-content:center;}
+.login-right h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;margin-bottom:6px;}
+.login-right .sub{color:var(--muted);font-size:.85rem;margin-bottom:32px;}
+.form-field{margin-bottom:16px;}
+.form-field label{display:block;font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:.3px;}
+.form-field input{width:100%;padding:11px 16px;border-radius:10px;border:1.5px solid var(--border);outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;color:var(--text);background:var(--bg);transition:border-color .18s;}
+.form-field input:focus{border-color:var(--saffron);background:var(--white);}
+.login-submit{width:100%;padding:13px;background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;border:none;border-radius:12px;font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;cursor:pointer;margin-top:8px;transition:all .2s;box-shadow:0 4px 16px rgba(13,27,62,.25);}
+.login-submit:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(13,27,62,.35);}
+.login-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.login-hint{text-align:center;font-size:.75rem;color:var(--muted);margin-top:14px;}
+.login-error{background:#FFF0F3;border:1px solid var(--rose);color:var(--rose);border-radius:8px;padding:10px 14px;font-size:.82rem;margin-bottom:14px;display:none;}
+
+.admin-page{max-width:980px;margin:0 auto;padding:40px 32px 64px;}
+.admin-topbar{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:16px;}
+.admin-topbar h1{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;}
+.admin-topbar h1 span{color:var(--saffron);}
+.admin-topbar p{color:var(--muted);font-size:.88rem;margin-top:4px;}
+.logout-btn{padding:9px 20px;border-radius:10px;border:1.5px solid var(--border);background:var(--white);font-size:.82rem;font-weight:700;cursor:pointer;color:var(--rose);transition:all .18s;font-family:'Plus Jakarta Sans',sans-serif;}
+.logout-btn:hover{background:var(--rose);color:#fff;border-color:var(--rose);}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+@media(max-width:700px){.stats-row{grid-template-columns:1fr 1fr;}}
+.stat-box{background:var(--white);border-radius:16px;padding:20px;border:1.5px solid var(--border);display:flex;align-items:center;gap:14px;}
+.stat-icon-wrap{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.stat-box-num{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;line-height:1;}
+.stat-box-label{font-size:.74rem;color:var(--muted);margin-top:3px;}
+.upload-panel{background:var(--white);border-radius:20px;padding:28px 32px;border:1.5px solid var(--border);margin-bottom:28px;box-shadow:var(--card-shadow);}
+.panel-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:800;margin-bottom:24px;display:flex;align-items:center;gap:8px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
+.a-field label{display:block;font-size:.76rem;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.a-field input,.a-field select{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;background:var(--bg);color:var(--text);transition:border-color .18s;}
+.a-field input:focus,.a-field select:focus{border-color:var(--saffron);background:var(--white);}
+.dropzone{border:2px dashed var(--border);border-radius:14px;padding:36px 24px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:14px;background:var(--bg);}
+.dropzone:hover,.dropzone.over{border-color:var(--saffron);background:var(--saffron-pale);}
+.dz-icon{font-size:2.2rem;margin-bottom:10px;}
+.dz-text{font-weight:700;font-size:.92rem;color:var(--navy);margin-bottom:4px;}
+.dz-sub{font-size:.78rem;color:var(--muted);}
+.file-chosen{background:var(--navy-soft);border-radius:10px;padding:10px 16px;margin-bottom:14px;font-size:.84rem;color:var(--navy);font-weight:600;display:flex;align-items:center;gap:8px;}
+.progress-bar-wrap{background:var(--border);border-radius:50px;height:8px;margin-bottom:14px;overflow:hidden;display:none;}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:50px;transition:width .3s;width:0%;}
+.upload-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--saffron),var(--saffron-light));color:#fff;border:none;border-radius:12px;font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(255,107,0,.3);}
+.upload-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,107,0,.4);}
+.upload-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.files-panel{background:var(--white);border-radius:20px;border:1.5px solid var(--border);overflow:hidden;box-shadow:var(--card-shadow);}
+.files-panel-head{padding:20px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.files-panel-head h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:800;}
+.files-panel-head span{font-size:.78rem;color:var(--muted);}
+.files-table{width:100%;border-collapse:collapse;}
+.files-table th{text-align:left;font-size:.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--bg);}
+.files-table td{padding:14px 16px;font-size:.84rem;border-bottom:1px solid var(--border);}
+.files-table tr:last-child td{border-bottom:none;}
+.files-table tr:hover td{background:var(--bg);}
+.live-dot{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:700;color:var(--teal);}
+.live-dot::before{content:'';width:6px;height:6px;background:var(--teal);border-radius:50%;}
+.del-btn{background:none;border:1.5px solid var(--border);color:var(--muted);border-radius:7px;padding:5px 12px;font-size:.75rem;font-weight:700;cursor:pointer;transition:all .18s;}
+.del-btn:hover{border-color:var(--rose);background:#FFF0F3;color:var(--rose);}
+
+.toast{position:fixed;bottom:28px;right:28px;background:var(--navy);color:#fff;padding:14px 22px;border-radius:14px;font-size:.86rem;font-weight:500;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px;transform:translateY(24px);opacity:0;transition:all .3s cubic-bezier(.22,.68,0,1.2);max-width:340px;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+.toast.ok{border-left:3px solid var(--teal);}
+.toast.err{border-left:3px solid var(--rose);}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<div class="ad-strip">
+  <span class="ad-pill">AD</span>
+  <span>📊 Crack your Commerce exams with <strong>SmartPrep Pro</strong> — AI-powered revision &amp; mock tests</span>
+  <div class="ad-cta">Try Free →</div>
+</div>
+
+<nav>
+  <div class="nav-brand" onclick="showPage('home')">
+    <div class="nav-logo-mark">A</div>
+    <div><div class="nav-brand-text">Acharya<span>.</span></div></div>
+  </div>
+  <div class="nav-center">
+    <button class="nav-link active" onclick="showPage('home');setActive(this)">📚 Materials</button>
+    <button class="nav-link" onclick="showPage('home');setActive(this)">📖 Subjects</button>
+    <button class="nav-link" onclick="showPage('home');setActive(this)">❓ About</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn-admin" id="adminBtn" onclick="handleAdminClick()">⚙ Admin</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg-pattern"></div><div class="hero-glow-1"></div><div class="hero-glow-2"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker"><div class="hero-kicker-dot"></div>Free for all Commerce Students</div>
+      <h1>Your <span class="accent">Guru</span> for<br><span class="accent-s">Commerce</span> Success</h1>
+      <p class="hero-sub">Access semester notes, previous question papers &amp; study guides — curated by your professor. View instantly, anytime, anywhere.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num" id="statDocs">0</div><div class="hero-stat-label">Documents</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="statSubjects">0</div><div class="hero-stat-label">Subjects</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">∞</div><div class="hero-stat-label">Free Access</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="search-section">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" placeholder="Search by subject, topic, year…" id="searchInput" oninput="renderGrid()">
+      <button class="search-btn" onclick="renderGrid()">Search</button>
+    </div>
+  </div>
+  <div class="main-wrap">
+    <div>
+      <div class="section-head">
+        <div class="section-title">Study Materials</div>
+        <div class="result-count" id="resultCount">Loading…</div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-chip active" onclick="setFilter('All',this)">All Materials</div>
+        <div class="filter-chip" onclick="setFilter('Semester Notes',this)">📒 Semester Notes</div>
+        <div class="filter-chip" onclick="setFilter('Question Papers',this)">📝 Question Papers</div>
+        <div class="filter-chip" onclick="setFilter('Study Guides',this)">📖 Study Guides</div>
+      </div>
+      <div class="materials-grid" id="grid"><div class="loading-state"><div class="spinner"></div><p>Loading materials…</p></div></div>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-card">
+        <div class="ad-card-label"><span>Advertisement</span><span>ℹ</span></div>
+        <div class="ad-inner" style="background:linear-gradient(135deg,#FFF8EE,#FFF3E8);">
+          <div style="font-size:1.6rem">🎓</div>
+          <div style="color:var(--navy);font-size:.88rem;font-weight:700;">Google AdSense Block Here</div>
+          <div style="font-size:.72rem;color:var(--muted);">300 × 130 display ad</div>
+        </div>
+      </div>
+      <div class="sidebar-subjects">
+        <div class="sidebar-head"><h4>Browse by Subject</h4><p>Jump straight to what you need</p></div>
+        <div class="subject-list" id="subjectList"></div>
+      </div>
+      <div class="ad-card">
+        <div class="ad-card-label"><span>Sponsored</span><span>ℹ</span></div>
+        <div class="ad-inner" style="background:linear-gradient(135deg,var(--teal-pale),#fff);">
+          <div style="font-size:1.6rem">📈</div>
+          <div style="color:var(--navy);font-size:.88rem;font-weight:700;">CA Foundation Prep</div>
+          <div style="font-size:.72rem;color:var(--muted);">Sponsored content slot</div>
+        </div>
+      </div>
+      <div class="ad-card">
+        <div class="ad-card-label"><span>Advertisement</span><span>ℹ</span></div>
+        <div class="ad-inner" style="background:linear-gradient(135deg,#FFF0F8,#fff);">
+          <div style="font-size:1.6rem">💼</div>
+          <div style="color:var(--navy);font-size:.88rem;font-weight:700;">Commerce Careers</div>
+          <div style="font-size:.72rem;color:var(--muted);">300 × 130 display ad</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="page-login" class="page">
+  <div class="login-page">
+    <div class="login-wrap">
+      <div class="login-left">
+        <div class="login-left-logo">Acharya<span>.</span></div>
+        <p>The admin panel lets you upload and manage all study materials for your students.</p>
+        <div class="login-left-features">
+          <div class="login-feat"><div class="login-feat-dot"></div>Upload PDFs securely to Cloudinary</div>
+          <div class="login-feat"><div class="login-feat-dot"></div>Students view, never download</div>
+          <div class="login-feat"><div class="login-feat-dot"></div>Manage all materials in one place</div>
+          <div class="login-feat"><div class="login-feat-dot"></div>Real-time updates via Firebase</div>
+        </div>
+      </div>
+      <div class="login-right">
+        <h2>Admin Login</h2>
+        <p class="sub">Sign in to manage Acharya content</p>
+        <div class="login-error" id="loginError">Incorrect email or password.</div>
+        <div class="form-field"><label>EMAIL</label><input type="email" id="lu" placeholder="you@email.com"></div>
+        <div class="form-field"><label>PASSWORD</label><input type="password" id="lp" placeholder="••••••••"></div>
+        <button class="login-submit" id="loginBtn" onclick="doLogin()">Sign In to Admin Panel →</button>
+        <div class="login-hint">Use the email &amp; password from Firebase Authentication</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="page-admin" class="page">
+  <div class="admin-page">
+    <div class="admin-topbar">
+      <div>
+        <h1>Admin <span>Panel</span></h1>
+        <p>Manage all Acharya study materials · <span id="adminEmail" style="color:var(--saffron);"></span></p>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Sign Out →</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-icon-wrap" style="background:#EDE7F6;">📄</div><div><div class="stat-box-num" id="aStat1">0</div><div class="stat-box-label">Total Files</div></div></div>
+      <div class="stat-box"><div class="stat-icon-wrap" style="background:var(--teal-pale);">👁</div><div><div class="stat-box-num">—</div><div class="stat-box-label">Total Views</div></div></div>
+      <div class="stat-box"><div class="stat-icon-wrap" style="background:var(--gold-pale);">💰</div><div><div class="stat-box-num">₹0</div><div class="stat-box-label">Est. Ad Rev.</div></div></div>
+      <div class="stat-box"><div class="stat-icon-wrap" style="background:var(--saffron-pale);">🎓</div><div><div class="stat-box-num" id="aStat2">0</div><div class="stat-box-label">Subjects</div></div></div>
+    </div>
+    <div class="upload-panel">
+      <div class="panel-title">⬆️ Upload New Material</div>
+      <div class="form-grid">
+        <div class="a-field"><label>DOCUMENT TITLE</label><input type="text" id="uTitle" placeholder="e.g. Accounting Sem 4 Notes"></div>
+        <div class="a-field"><label>SUBJECT</label><input type="text" id="uSubject" placeholder="e.g. Financial Accounting"></div>
+        <div class="a-field"><label>CATEGORY</label>
+          <select id="uCat"><option>Semester Notes</option><option>Question Papers</option><option>Study Guides</option></select>
+        </div>
+        <div class="a-field"><label>YEAR / SEMESTER</label><input type="text" id="uYear" placeholder="e.g. 2024 / Sem 4"></div>
+      </div>
+      <div class="dropzone" id="dz" onclick="document.getElementById('fi').click()">
+        <div class="dz-icon">📎</div>
+        <div class="dz-text">Click to select a PDF — or drag &amp; drop</div>
+        <div class="dz-sub">PDF only · Max 50 MB · Students get view-only access</div>
+        <input type="file" id="fi" accept=".pdf" style="display:none" onchange="onFile(event)">
+      </div>
+      <div class="file-chosen" id="fileChosen" style="display:none">📄 <span id="fileName"></span></div>
+      <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+      <button class="upload-btn" id="uploadBtn" onclick="doUpload()">⬆️ Publish to Acharya</button>
+    </div>
+    <div class="files-panel">
+      <div class="files-panel-head"><h3>Uploaded Materials</h3><span id="fileCount">0 files</span></div>
+      <table class="files-table">
+        <thead><tr><th>Title</th><th>Category</th><th>Subject</th><th>Year</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="adminTable"><tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">No files yet. Upload your first material above! 👆</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- PDF VIEWER -->
+<div class="overlay" id="overlay" oncontextmenu="return false;">
+  <div class="viewer-modal" oncontextmenu="return false;">
+    <div class="viewer-topbar">
+      <span class="viewer-icon">📄</span>
+      <div class="viewer-info">
+        <div class="viewer-title" id="vTitle">Document</div>
+        <div class="viewer-sub" id="vSub">Acharya · View Only</div>
+      </div>
+      <button class="viewer-close" onclick="closeViewer()">✕</button>
+    </div>
+    <div class="viewer-ad-bar">
+      <span><span class="viewer-ad-pill">AD</span> &nbsp;📣 <strong>EduBoost Live Classes</strong> — Commerce &amp; CA Foundation. 40% off this week!</span>
+      <span style="cursor:pointer;color:var(--saffron-light);">Learn more →</span>
+    </div>
+    <div class="viewer-body" id="viewerBody">
+      <canvas id="pdfCanvas" style="display:block;margin:20px auto;box-shadow:0 4px 24px rgba(0,0,0,.4);border-radius:4px;max-width:calc(100% - 40px);"></canvas>
+      <div id="pdfLoading" style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;color:#6B7FA8;">
+        <div class="spinner"></div><p>Loading PDF…</p>
+      </div>
+      <div id="pdfError" style="display:none;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;color:#E84E6A;text-align:center;padding:24px;">
+        <div style="font-size:2.5rem">⚠️</div>
+        <p id="pdfErrorMsg">Could not load PDF.</p>
+      </div>
+    </div>
+    <div class="viewer-footer">
+      <div class="page-nav">
+        <button class="page-nav-btn" id="prevBtn" onclick="changePdfPage(-1)">‹</button>
+        <span id="pgCounter" style="font-size:.82rem;color:#6B7FA8;min-width:90px;text-align:center;">Page 1 of 1</span>
+        <button class="page-nav-btn" id="nextBtn" onclick="changePdfPage(1)">›</button>
+      </div>
+      <div class="no-dl-badge">⛔ Download disabled</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp }                            from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+                                                    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp, query, orderBy }
+                                                    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ── CONFIG ────────────────────────────────────────────
+const firebaseConfig = {
+  apiKey: "AIzaSyCGEUlt84Tz-BFN-_kplF29MECkBa84EKU",
+  authDomain: "acharya-9ebc9.firebaseapp.com",
+  projectId: "acharya-9ebc9",
+  storageBucket: "acharya-9ebc9.firebasestorage.app",
+  messagingSenderId: "343841677474",
+  appId: "1:343841677474:web:c33195626e22b9ea4af7fb"
+};
+const CLOUD_NAME    = "dir2crjsk";
+const UPLOAD_PRESET = "acharya-uploads";
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+// ── STATE ─────────────────────────────────────────────
+let allDocs      = [];
+let activeFilter = 'All';
+let selectedFile = null;
+
+// ── AUTH STATE ────────────────────────────────────────
+onAuthStateChanged(auth, user => {
+  const btn = document.getElementById('adminBtn');
+  if (user) {
+    btn.textContent = '⚙ Dashboard';
+    btn.classList.add('logged');
+    document.getElementById('adminEmail').textContent = user.email;
+  } else {
+    btn.textContent = '⚙ Admin';
+    btn.classList.remove('logged');
+  }
+});
+
+// ── LOAD FROM FIRESTORE ───────────────────────────────
+async function loadDocs() {
+  try {
+    const q    = query(collection(db, 'materials'), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(q);
+    allDocs    = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderGrid();
+    renderSubjects();
+    updateStats();
+    if (auth.currentUser) renderAdminTable();
+  } catch(e) {
+    document.getElementById('grid').innerHTML =
+      '<div class="empty-state"><div class="empty-icon">⚠️</div><p>Could not load materials.<br>Check Firestore is set up correctly.</p></div>';
+    console.error('Firestore error:', e);
+  }
+}
+
+function updateStats() {
+  const subjects = [...new Set(allDocs.map(d => d.subject).filter(Boolean))];
+  document.getElementById('statDocs').textContent     = allDocs.length;
+  document.getElementById('statSubjects').textContent = subjects.length;
+  document.getElementById('aStat1').textContent       = allDocs.length;
+  document.getElementById('aStat2').textContent       = subjects.length;
+  document.getElementById('fileCount').textContent    = allDocs.length + ' file' + (allDocs.length !== 1 ? 's' : '');
+}
+
+// ── RENDER GRID ───────────────────────────────────────
+window.renderGrid = function() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = allDocs.filter(d => {
+    const mF = activeFilter === 'All' || d.cat === activeFilter;
+    const mQ = !q || d.title.toLowerCase().includes(q)
+                  || (d.subject||'').toLowerCase().includes(q)
+                  || (d.year||'').toLowerCase().includes(q);
+    return mF && mQ;
+  });
+  document.getElementById('resultCount').textContent =
+    filtered.length + ' document' + (filtered.length !== 1 ? 's' : '');
+
+  const grid = document.getElementById('grid');
+  const bgs  = ['#F3EDFF','#FFF3E8','#E6F7F6','#FFF0F3','#EAF4FF','#FFFBEA'];
+  const emo  = {'Semester Notes':'📒','Question Papers':'📝','Study Guides':'📖'};
+  const cls  = {'Semester Notes':'badge-notes','Question Papers':'badge-paper','Study Guides':'badge-guide'};
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">🔍</div><p>No materials found.<br>Try a different keyword or filter.</p></div>';
+    return;
+  }
+  grid.innerHTML = filtered.map((d, i) => `
+    <div class="mat-card" onclick="openViewer('${d.id}')">
+      <div class="mat-card-top" style="background:${bgs[i % bgs.length]}">
+        <span class="mat-emoji">${emo[d.cat]||'📄'}</span>
+        <span class="mat-type-badge ${cls[d.cat]||'badge-notes'}">${d.cat}</span>
+      </div>
+      <div class="mat-card-body">
+        <div class="mat-subject">${d.subject||''}</div>
+        <div class="mat-title">${d.title}</div>
+        <div style="font-size:.74rem;color:var(--muted)">📅 ${d.year||''}</div>
+        <div class="mat-meta">
+          <div class="mat-info">📄 PDF Document</div>
+          <button class="mat-view-btn">View →</button>
+        </div>
+      </div>
+    </div>`).join('');
+};
+
+// ── SUBJECTS SIDEBAR ──────────────────────────────────
+window.renderSubjects = function() {
+  const map  = {};
+  const eMap = {
+    'Financial Accounting':'💹','Business Law':'⚖️','Economics':'📊',
+    'Cost Accounting':'🧾','Marketing':'📣','Taxation':'💰',
+    'Auditing':'🔍','Statistics':'📈'
+  };
+  allDocs.forEach(d => { if(d.subject) map[d.subject] = (map[d.subject]||0)+1; });
+  document.getElementById('subjectList').innerHTML =
+    Object.entries(map).map(([s,c]) => `
+      <div class="subject-item" onclick="filterSubject('${s}')">
+        <span class="subject-name">${eMap[s]||'📘'} ${s}</span>
+        <span class="subject-count">${c}</span>
+      </div>`).join('')
+    || '<div style="padding:14px 18px;font-size:.82rem;color:var(--muted)">No subjects yet</div>';
+};
+
+window.filterSubject = function(s) {
+  document.getElementById('searchInput').value = s;
+  activeFilter = 'All';
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('.filter-chip').classList.add('active');
+  renderGrid();
+  window.scrollTo({top:400,behavior:'smooth'});
+};
+
+// ── VIEWER ────────────────────────────────────────────
+// ── PDF.JS RENDERER ──────────────────────────────────
+let pdfDoc     = null;
+let pdfPage    = 1;
+let pdfTotal   = 1;
+let pdfRendering = false;
+
+async function renderPdfPage(num) {
+  if (!pdfDoc) return;
+  pdfRendering = true;
+  const page    = await pdfDoc.getPage(num);
+  const canvas  = document.getElementById('pdfCanvas');
+  const ctx     = canvas.getContext('2d');
+  const vp      = page.getViewport({ scale: 1.5 });
+  canvas.width  = vp.width;
+  canvas.height = vp.height;
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  pdfRendering = false;
+  document.getElementById('pgCounter').textContent = `Page ${num} of ${pdfTotal}`;
+  document.getElementById('prevBtn').disabled = num <= 1;
+  document.getElementById('nextBtn').disabled = num >= pdfTotal;
+}
+
+window.changePdfPage = function(dir) {
+  if (pdfRendering) return;
+  const next = pdfPage + dir;
+  if (next < 1 || next > pdfTotal) return;
+  pdfPage = next;
+  renderPdfPage(pdfPage);
+};
+
+window.openViewer = async function(id) {
+  const d = allDocs.find(x => x.id === id);
+  if (!d) return;
+  document.getElementById('vTitle').textContent = d.title;
+  document.getElementById('vSub').textContent   = (d.subject||'') + ' · ' + (d.year||'') + ' · Acharya';
+  document.getElementById('pdfLoading').style.display  = 'flex';
+  document.getElementById('pdfCanvas').style.display   = 'none';
+  document.getElementById('pdfError').style.display    = 'none';
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  pdfPage = 1;
+  try {
+    const pdfjsLib = window['pdfjs-dist/build/pdf'];
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    // Try 3 methods in order until one works
+    let pdfData = null;
+    const proxies = [
+      d.pdfUrl,
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(d.pdfUrl)}`,
+      `https://corsproxy.io/?${encodeURIComponent(d.pdfUrl)}`,
+      `https://proxy.cors.sh/${d.pdfUrl}`
+    ];
+
+    for (const url of proxies) {
+      try {
+        const resp = await fetch(url, { method: 'GET', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+        if (resp.ok) {
+          const buf = await resp.arrayBuffer();
+          if (buf.byteLength > 100) { // valid file
+            pdfData = { data: new Uint8Array(buf) };
+            break;
+          }
+        }
+      } catch(e) { continue; }
+    }
+
+    if (!pdfData) throw new Error('All fetch attempts failed. Check the file is public in Cloudinary Media Library.');
+
+    pdfDoc   = await pdfjsLib.getDocument(pdfData).promise;
+    pdfTotal = pdfDoc.numPages;
+    document.getElementById('pdfLoading').style.display = 'none';
+    document.getElementById('pdfCanvas').style.display  = 'block';
+    await renderPdfPage(1);
+  } catch(e) {
+    console.error('PDF load error:', e);
+    document.getElementById('pdfLoading').style.display = 'none';
+    document.getElementById('pdfError').style.display   = 'flex';
+    document.getElementById('pdfErrorMsg').textContent  = e.message;
+  }
+};
+
+window.closeViewer = function() {
+  pdfDoc = null;
+  document.getElementById('pdfCanvas').style.display = 'none';
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+};
+
+// ── LOGIN ─────────────────────────────────────────────
+window.doLogin = async function() {
+  const email = document.getElementById('lu').value.trim();
+  const pass  = document.getElementById('lp').value;
+  const btn   = document.getElementById('loginBtn');
+  const errEl = document.getElementById('loginError');
+  errEl.style.display = 'none';
+  if (!email || !pass) { errEl.textContent='Please enter email and password.'; errEl.style.display='block'; return; }
+  btn.textContent = 'Signing in…'; btn.disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    await loadDocs();
+    showPage('admin');
+    toast('Welcome back! 🙏', 'ok');
+  } catch(e) {
+    errEl.textContent = 'Incorrect email or password. Please try again.';
+    errEl.style.display = 'block';
+  } finally {
+    btn.textContent = 'Sign In to Admin Panel →'; btn.disabled = false;
+  }
+};
+
+window.doLogout = async function() {
+  await signOut(auth);
+  showPage('home');
+  toast('Signed out successfully.', 'ok');
+};
+
+// ── FILE SELECT ───────────────────────────────────────
+window.onFile = function(e) {
+  selectedFile = e.target.files[0];
+  if (!selectedFile) return;
+  document.getElementById('fileChosen').style.display = 'flex';
+  document.getElementById('fileName').textContent =
+    selectedFile.name + ' (' + (selectedFile.size/1024/1024).toFixed(2) + ' MB)';
+};
+
+const dz = document.getElementById('dz');
+dz.addEventListener('dragover',  e => { e.preventDefault(); dz.classList.add('over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('over');
+  const f = e.dataTransfer.files[0];
+  if (f && f.type === 'application/pdf') {
+    selectedFile = f;
+    document.getElementById('fi').files = e.dataTransfer.files;
+    document.getElementById('fileChosen').style.display = 'flex';
+    document.getElementById('fileName').textContent = f.name + ' (' + (f.size/1024/1024).toFixed(2) + ' MB)';
+  } else { toast('Please drop a PDF file only.', 'err'); }
+});
+
+// ── UPLOAD ────────────────────────────────────────────
+window.doUpload = async function() {
+  const title   = document.getElementById('uTitle').value.trim();
+  const subject = document.getElementById('uSubject').value.trim();
+  const cat     = document.getElementById('uCat').value;
+  const year    = document.getElementById('uYear').value.trim();
+  if (!title || !subject || !year) { toast('Please fill in all fields!', 'err'); return; }
+  if (!selectedFile) { toast('Please select a PDF file!', 'err'); return; }
+
+  const btn          = document.getElementById('uploadBtn');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressBar  = document.getElementById('progressBar');
+  btn.disabled = true;
+  btn.textContent = '⏳ Uploading PDF…';
+  progressWrap.style.display = 'block';
+  progressBar.style.width = '15%';
+
+  try {
+    const fd = new FormData();
+    fd.append('file', selectedFile);
+    fd.append('upload_preset', UPLOAD_PRESET);
+
+    progressBar.style.width = '45%';
+    const res  = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/raw/upload`, { method:'POST', body:fd });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    progressBar.style.width = '75%';
+
+    btn.textContent = '💾 Saving…';
+    // Store both original and a fl_inline version for viewing
+    const viewUrl = data.secure_url.replace('/raw/upload/', '/raw/upload/fl_attachment:false/');
+    await addDoc(collection(db, 'materials'), {
+      title, subject, cat, year,
+      pdfUrl:       data.secure_url,
+      viewUrl:      viewUrl,
+      cloudinaryId: data.public_id,
+      createdAt:    serverTimestamp()
+    });
+    progressBar.style.width = '100%';
+    setTimeout(() => { progressWrap.style.display='none'; progressBar.style.width='0%'; }, 700);
+
+    ['uTitle','uSubject','uYear'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('fileChosen').style.display = 'none';
+    document.getElementById('fi').value = '';
+    selectedFile = null;
+
+    await loadDocs();
+    toast('✅ Material published to Acharya!', 'ok');
+  } catch(e) {
+    console.error(e);
+    toast('Upload failed: ' + e.message, 'err');
+    progressWrap.style.display = 'none';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '⬆️ Publish to Acharya';
+  }
+};
+
+// ── ADMIN TABLE ───────────────────────────────────────
+window.renderAdminTable = function() {
+  document.getElementById('adminTable').innerHTML = allDocs.length
+    ? allDocs.map(d => `
+        <tr>
+          <td><strong>${d.title.length>44?d.title.slice(0,44)+'…':d.title}</strong></td>
+          <td>${d.cat}</td><td>${d.subject||'—'}</td><td>${d.year||'—'}</td>
+          <td><span class="live-dot">Live</span></td>
+          <td><button class="del-btn" onclick="delDoc('${d.id}')">Delete</button></td>
+        </tr>`).join('')
+    : '<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--muted)">No files yet. Upload your first material above! 👆</td></tr>';
+  updateStats();
+};
+
+// ── DELETE ────────────────────────────────────────────
+window.delDoc = async function(id) {
+  if (!confirm('Delete this material? This cannot be undone.')) return;
+  try {
+    await deleteDoc(doc(db, 'materials', id));
+    allDocs = allDocs.filter(d => d.id !== id);
+    renderAdminTable(); renderGrid(); renderSubjects(); updateStats();
+    toast('File deleted.', 'err');
+  } catch(e) { toast('Delete failed: ' + e.message, 'err'); }
+};
+
+// ── NAVIGATION ────────────────────────────────────────
+window.showPage = function(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+};
+window.setActive = function(el) {
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  el.classList.add('active');
+};
+window.handleAdminClick = function() {
+  if (auth.currentUser) showPage('admin');
+  else showPage('login');
+};
+window.setFilter = function(f, el) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderGrid();
+};
+
+// ── TOAST ─────────────────────────────────────────────
+window.toast = function(msg, type='ok') {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.className = 'toast ' + type + ' show';
+  setTimeout(() => el.classList.remove('show'), 3500);
+};
+
+// block right-click on viewer
+document.getElementById('overlay').addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeViewer(); });
+
+// ── INIT ──────────────────────────────────────────────
+loadDocs();
+</script>
+</body>
+</html>
